@@ -1,0 +1,65 @@
+name: obsidian-mcp-complete
+description: "Local-first MCP server for Obsidian vaults. 66 tools: read/write notes, BM25 search, graph traversal, canvas, tasks, periodic notes, and optional Obsidian REST API bridge."
+license: MIT
+homepage: https://github.com/jagoff/obsidian-mcp
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - vaultPath
+    properties:
+      vaultPath:
+        type: string
+        description: "Absolute path to your Obsidian vault (e.g. /Users/you/Documents/Notes)"
+      vaultName:
+        type: string
+        description: "Display name for the vault (default: derived from folder name)"
+        default: ""
+      additionalVaults:
+        type: string
+        description: "Extra vaults as comma-separated name=path pairs (e.g. work=/path/to/work)"
+        default: ""
+      defaultVault:
+        type: string
+        description: "Which vault to use when not specified in a tool call"
+        default: ""
+      readOnly:
+        type: boolean
+        description: "Disable all write operations"
+        default: false
+      enableDelete:
+        type: boolean
+        description: "Allow delete operations (moves to .trash/mcp by default)"
+        default: false
+      maxSearchResults:
+        type: number
+        description: "Maximum results returned by search tools"
+        default: 50
+      ragCommand:
+        type: string
+        description: "Path or command name of the obsidian-rag CLI (leave empty to disable)"
+        default: "rag"
+      restApiKey:
+        type: string
+        description: "Obsidian Local REST API key (required for active-note and command tools)"
+        default: ""
+  commandFunction: |-
+    (config) => {
+      const args = [];
+      if (config.vaultName && config.vaultPath) {
+        args.push(`${config.vaultName}=${config.vaultPath}`);
+      } else if (config.vaultPath) {
+        args.push(config.vaultPath);
+      }
+      const env = {};
+      if (config.additionalVaults) env.OBSIDIAN_VAULTS = config.additionalVaults;
+      if (config.defaultVault) env.OBSIDIAN_DEFAULT_VAULT = config.defaultVault;
+      if (config.readOnly) env.OBSIDIAN_READ_ONLY = "1";
+      if (config.enableDelete) env.OBSIDIAN_ENABLE_DELETE = "1";
+      if (config.maxSearchResults) env.OBSIDIAN_MAX_SEARCH_RESULTS = String(config.maxSearchResults);
+      if (config.ragCommand) env.OBSIDIAN_RAG_COMMAND = config.ragCommand;
+      if (config.restApiKey) env.OBSIDIAN_API_KEY = config.restApiKey;
+      return { command: "npx", args: ["-y", "obsidian-mcp-complete", ...args], env };
+    }

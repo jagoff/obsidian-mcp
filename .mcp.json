@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "obsidian_complete": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/fer/repos/obsidian-mcp/dist/stdio.js",
+        "notes=/Users/fer/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes",
+        "work=/Users/fer/Library/Mobile Documents/iCloud~md~obsidian/Documents/obsidian-work"
+      ],
+      "env": {
+        "OBSIDIAN_DEFAULT_VAULT": "notes",
+        "OBSIDIAN_ENABLE_DELETE": "0",
+        "OBSIDIAN_MAX_SEARCH_RESULTS": "80",
+        "OBSIDIAN_RAG_COMMAND": "/Users/fer/.local/bin/rag",
+        "OBSIDIAN_REST_URL": "https://127.0.0.1:27124",
+        "OBSIDIAN_REST_INSECURE_TLS": "1",
+        "OBSIDIAN_ENABLE_COMMANDS": "0",
+        "OBSIDIAN_ENABLE_UI_OPEN": "0"
+      }
+    }
+  }
+}
